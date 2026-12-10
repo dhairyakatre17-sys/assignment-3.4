@@ -21,13 +21,14 @@ searchButton.form.addEventListener("submit", async (event) => {
   }
 
   const data = await response.json();
-  const pages = Object.values(data.query?.pages ?? {}).filter((page) =>
-    page.thumbnail?.source || page.imageinfo?.[0]?.url
-  );
+  const pages = Object.values(data.query?.pages ?? {});
+  let renderedCount = 0;
 
   pages.forEach((page) => {
+    const imageUrl = page?.thumbnail?.source ?? page?.imageinfo?.[0]?.url;
+    if (typeof imageUrl !== "string" || !imageUrl || typeof page?.title !== "string") return;
+
     const title = page.title.replace(/^File:/, "").replaceAll("_", " ");
-    const imageUrl = page.thumbnail?.source ?? page.imageinfo[0].url;
     const card = document.createElement("article");
     card.className = "result-card";
 
@@ -51,8 +52,9 @@ searchButton.form.addEventListener("submit", async (event) => {
     link.appendChild(caption);
     card.appendChild(link);
     results.appendChild(card);
+    renderedCount += 1;
   });
 
-  emptyState.hidden = pages.length > 0;
-  resultCount.textContent = `Showing ${pages.length} result${pages.length === 1 ? "" : "s"} for “${query}”`;
+  emptyState.hidden = renderedCount > 0;
+  resultCount.textContent = `Showing ${renderedCount} result${renderedCount === 1 ? "" : "s"} for “${query}”`;
 });
