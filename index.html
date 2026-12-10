@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Find a little inspiration with Fieldnote, a visual search interface.">
     <title>Fieldnote — Find your next view</title>
-    <link rel="stylesheet" href="styles.css?v=part-2">
+    <link rel="stylesheet" href="styles.css?v=part-3">
   </head>
   <body>
     <header class="site-header">
@@ -44,14 +44,14 @@
             <p class="eyebrow">THE COLLECTION</p>
             <h2 id="discover-title">Your discoveries</h2>
           </div>
-          <p id="result-count" class="result-count">A canvas for your next search</p>
+          <p id="result-count" class="result-count" role="status" aria-live="polite">A canvas for your next search</p>
         </div>
-        <p id="empty-state" class="empty-state"><span class="empty-spark" aria-hidden="true">✳</span><br>Every good find starts with a thought.<br><span>Search above and your collection will take shape here.</span></p>
-        <div id="results" class="results-grid" aria-live="polite" aria-label="Image search results"></div>
+        <p id="empty-state" class="empty-state" aria-live="polite"><span class="empty-spark" aria-hidden="true">✳</span><br>Every good find starts with a thought.<br><span>Search above and your collection will take shape here.</span></p>
+        <div id="results" class="results-grid" aria-live="polite" aria-label="Image search results" aria-busy="false"></div>
       </section>
     </main>
 
     <footer class="site-footer"><span>FIELDNOTE STUDIO</span><span>Collect a little wonder.</span><span>EST. 2026</span></footer>
-    <script src="script.js?v=part-2-guarded"></script>
+    <script src="script.js?v=part-3"></script>
   </body>
 </html>
