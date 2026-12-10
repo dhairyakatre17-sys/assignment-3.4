@@ -44,12 +44,17 @@ h1 em { color: var(--green); font-weight: 500; }
 .section-heading .eyebrow { margin-bottom: 8px; font-size: 8px; }
 h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 500; letter-spacing: -.5px; }
 .result-count { margin: 0 0 4px; color: var(--muted); font-size: 10px; }
+.result-count.is-loading { display: inline-flex; align-items: center; gap: 8px; }
+.result-count.is-loading::before { width: 13px; height: 13px; border: 2px solid #ccd4ca; border-top-color: var(--green); border-radius: 50%; content: ""; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .empty-state { padding: 49px 0 51px; color: #68736a; text-align: center; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; line-height: 1.75; }
 .empty-spark { display: inline-block; margin-bottom: 8px; color: var(--clay); font-family: sans-serif; font-size: 20px; }
 .empty-state span:last-child { color: #93988f; font-family: 'DM Sans', sans-serif; font-size: 11px; }
 .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
 .results-grid:not(:empty) { margin-bottom: 52px; }
 .result-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #fffefa; box-shadow: 0 7px 20px #344b380a; transition: transform .2s ease, box-shadow .2s ease; }
+.result-card { animation: card-appear .32s ease both; }
+@keyframes card-appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 .result-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #344b3818; }
 .result-card-link { display: block; color: inherit; text-decoration: none; }
 .result-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e9e8df; }
@@ -74,4 +79,7 @@ h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 27px
   .empty-state { padding: 38px 0; font-size: 15px; }
   .results-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .site-footer { padding: 19px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
