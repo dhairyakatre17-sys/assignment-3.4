@@ -17,7 +17,7 @@ searchButton.form.addEventListener("submit", async (event) => {
   resultCount.textContent = `Searching Commons for “${query}”…`;
 
   try {
-    const requestUrl = `https://commons.wikimedia.invalid/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*`;
+    const requestUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*`;
     const response = await fetch(requestUrl);
     if (!response.ok) {
       throw new Error(`Image search failed (${response.status}).`);
